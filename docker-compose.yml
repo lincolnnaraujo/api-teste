@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: betapi-postgres
+    environment:
+      POSTGRES_DB: betapi
+      POSTGRES_USER: betapi
+      POSTGRES_PASSWORD: betapi
+    ports:
+      - "5432:5432"
+    volumes:
+      - betapi-pgdata:/var/lib/postgresql/data
+
+volumes:
+  betapi-pgdata:
